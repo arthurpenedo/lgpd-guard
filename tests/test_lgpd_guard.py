@@ -144,6 +144,30 @@ def test_cli_anonimizar(capsys):
     assert capsys.readouterr().out.strip() == "Meu CPF é <CPF_1>"
 
 
+def test_cli_anonimizar_mascarar_mostrar_e_stdin(capsys, monkeypatch):
+    import io
+
+    assert main(["anonimizar", "--sem-ner", "--mascarar", "CPF 529.982.247-25"]) == 0
+    mascarado = capsys.readouterr().out
+    assert "529.982.247-25" not in mascarado
+
+    monkeypatch.setattr("sys.stdin", io.StringIO("Meu CPF é 529.982.247-25"))
+    assert main(["anonimizar", "--sem-ner", "--mostrar", "-"]) == 0
+    saida = capsys.readouterr()
+    assert saida.out.strip() == "Meu CPF é <CPF_1>"
+    assert "CPF" in saida.err and "529.982.247-25" in saida.err  # --mostrar lista as entidades em stderr
+
+
+def test_cli_proxy_sobe_uvicorn_com_os_argumentos(monkeypatch, capsys):
+    import uvicorn
+
+    chamado = {}
+    monkeypatch.setattr(uvicorn, "run", lambda app, **kw: chamado.update(kw, app=app))
+    assert main(["proxy", "--sem-ner", "--porta", "9001", "--upstream", "http://x/v1"]) == 0
+    assert chamado["port"] == 9001 and chamado["host"] == "127.0.0.1" and chamado["app"] is not None
+    assert "http://x/v1" in capsys.readouterr().out
+
+
 def test_cli_benchmark_gera_relatorio(tmp_path):
     saida = tmp_path / "index.html"
     assert main(["benchmark", "--sem-presidio", "--html", str(saida), "--json", str(tmp_path / "r.json")]) == 0
