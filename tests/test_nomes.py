@@ -56,3 +56,34 @@ def test_filtro_aceita_nome_proprio_comum():
 def test_reconhecer_nomes_sem_ner_so_usa_regra_de_contexto():
     achados = reconhecer_nomes("Meu nome é Maria Souza e moro em Osasco.", usar_ner=False)
     assert all(e.fonte == "regra+contexto" for e in achados)
+
+
+def test_ner_aparar_pontuacao_nas_bordas(monkeypatch):
+    """O NER às vezes devolve ' Maria Souza.' com ponto/espaço; o trecho marcado deve ficar só com o nome."""
+    from lgpd_guard import nomes
+
+    texto = "Quem ligou foi: Maria Souza. Obrigado."
+    ini = texto.index(": Maria") + 1
+    fim = texto.index(" Obrigado")
+    ent = SimpleNamespace(label_="PER", text=texto[ini:fim], start_char=ini, end_char=fim)
+    nlp = lambda _t: SimpleNamespace(ents=[ent])
+    monkeypatch.setattr(nomes, "_carregar_spacy", lambda: nlp)
+    monkeypatch.setattr(nomes, "_passa_filtro_gramatical", lambda _e: True)
+
+    achados = [e for e in reconhecer_nomes(texto) if e.fonte == "ner"]
+    assert [e.texto for e in achados] == ["Maria Souza"]
+    assert texto[achados[0].inicio:achados[0].fim] == "Maria Souza"
+
+
+def test_sem_spacy_instalado_segue_so_com_regras(monkeypatch):
+    import sys
+
+    from lgpd_guard import nomes
+
+    nomes._carregar_spacy.cache_clear()
+    monkeypatch.setitem(sys.modules, "spacy", None)  # import spacy -> ImportError
+    try:
+        assert nomes._carregar_spacy() is None
+        assert nomes.spacy_disponivel() is False
+    finally:
+        nomes._carregar_spacy.cache_clear()
