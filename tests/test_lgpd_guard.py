@@ -221,3 +221,21 @@ def test_relatorio_html_escapa_texto_vindo_dos_dados():
     assert "<script>alert" not in pagina and "<b>conjunto" not in pagina
     assert "&lt;script&gt;alert(1)&lt;/script&gt;" in pagina
     assert "<mark>&lt;CPF_1&gt;</mark>" in pagina  # só o marcador legítimo vira destaque
+
+
+def test_cli_benchmark_segue_sem_ner_e_sem_presidio(monkeypatch, capsys, tmp_path):
+    from lgpd_guard import avaliacao
+
+    monkeypatch.setattr(Detector, "ner_ativo", property(lambda self: False))
+
+    def quebra():
+        raise ImportError("sem presidio")
+
+    monkeypatch.setattr(avaliacao, "sistema_presidio", quebra)
+    inexistente = tmp_path / "nao-existe.jsonl"
+    assert main(["benchmark", "--dev", "dados/teste.jsonl", "--desafio", str(inexistente)]) == 0
+    saida = capsys.readouterr()
+    assert "pulando 'regras + NER'" in saida.err
+    assert "Presidio indisponível (ImportError)" in saida.err
+    assert "Conjunto de desenvolvimento" in saida.out
+    assert "Conjunto de desafio" not in saida.out
