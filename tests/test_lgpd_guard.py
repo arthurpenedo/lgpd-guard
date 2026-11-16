@@ -40,7 +40,7 @@ def test_cnpj_repetido_e_luhn_fora_do_tamanho_sao_rejeitados():
     assert not v.luhn_valido("4111 1111 1111")  # 12 dígitos: menos que o mínimo de um cartão
 
 
-@pytest.mark.parametrize("ddd,esperado", [("11", True), ("85", True), ("99", True), ("10", False), ("20", False), ("1a", False), ("", False)])
+@pytest.mark.parametrize("ddd,esperado", [("11", True), ("85", True), ("99", True), ("10", False), ("20", False), ("1a", False), ("", False), ("²", False), ("١١", False)])
 def test_ddd_valido(ddd, esperado):
     assert v.ddd_valido(ddd) is esperado
 
