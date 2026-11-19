@@ -73,6 +73,19 @@ def test_rg_e_nascimento_exigem_contexto():
     assert ("DATA_NASCIMENTO", "12/03/1988") in tipos("Nasci em 12/03/1988")
 
 
+@pytest.mark.parametrize("data,esperado", [
+    ("12/03/1988", True), ("29/02/2000", True), ("29/02/1900", False),
+    ("31/02/1990", False), ("00/05/1990", False), ("15/13/1990", False), ("1/2/1990", True),
+])
+def test_data_valida(data, esperado):
+    assert v.data_valida(data) is esperado
+
+
+def test_nascimento_com_data_impossivel_nao_e_detectado():
+    assert tipos("Nasci em 31/02/1990") == []
+    assert ("DATA_NASCIMENTO", "29/02/2000") in tipos("Nasci em 29/02/2000")
+
+
 def test_nome_por_gatilho_respeita_maiusculas():
     assert tipos("Meu nome é Ana Paula Souza e preciso de ajuda") == [("NOME", "Ana Paula Souza")]
     assert tipos("Atenciosamente, Bruno Lima") == [("NOME", "Bruno Lima")]

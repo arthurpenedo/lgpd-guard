@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import date
 
 
 def digitos(texto: str) -> str:
@@ -57,3 +58,15 @@ def ddd_valido(ddd: str) -> bool:
         71, 73, 74, 75, 77, 79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99,
     }
     return ddd.isascii() and ddd.isdigit() and int(ddd) in validos  # "²".isdigit() é True e int() quebraria
+
+
+def data_valida(texto: str) -> bool:
+    """DD/MM/AAAA que existe no calendário (rejeita 31/02 e 29/02 de ano comum)."""
+    partes = texto.split("/")
+    if len(partes) != 3 or not all(p.isascii() and p.isdigit() for p in partes):
+        return False
+    try:
+        date(int(partes[2]), int(partes[1]), int(partes[0]))
+    except ValueError:
+        return False
+    return True

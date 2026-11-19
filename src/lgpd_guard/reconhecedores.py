@@ -103,6 +103,7 @@ RECONHECEDORES: list[Reconhecedor] = [
         re.IGNORECASE), contexto=re.compile(r"agencia|\bag\b|conta|\bc/?c\b|deposit|transfer"),
         contexto_obrigatorio=True, janela=50, confianca=0.85, grupo=1),
     Reconhecedor("DATA_NASCIMENTO", re.compile(r"\b\d{2}/\d{2}/(?:19|20)\d{2}\b"),
+                 validador=v.data_valida,
                  contexto=re.compile(r"nasc|nasceu|aniversario|idade"), contexto_obrigatorio=True,
                  janela=45, confianca=0.85),
     Reconhecedor("ENDERECO", re.compile(
