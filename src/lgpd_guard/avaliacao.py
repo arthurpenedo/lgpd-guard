@@ -20,7 +20,7 @@ Sistema = Callable[[str], list[Span]]
 
 
 def carregar(caminho: str | Path) -> list[dict]:
-    with open(caminho, encoding="utf-8") as f:
+    with open(caminho, encoding="utf-8-sig") as f:  # tolera BOM de arquivo salvo no Windows
         return [json.loads(linha) for linha in f if linha.strip()]
 
 

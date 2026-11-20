@@ -252,3 +252,9 @@ def test_cli_benchmark_segue_sem_ner_e_sem_presidio(monkeypatch, capsys, tmp_pat
     assert "Presidio indisponível (ImportError)" in saida.err
     assert "Conjunto de desenvolvimento" in saida.out
     assert "Conjunto de desafio" not in saida.out
+
+
+def test_carregar_aceita_bom_e_linhas_em_branco(tmp_path):
+    arq = tmp_path / "d.jsonl"
+    arq.write_text('{"texto": "a"}\n\n{"texto": "b"}\n', encoding="utf-8-sig")
+    assert [d["texto"] for d in carregar(arq)] == ["a", "b"]
