@@ -193,6 +193,12 @@ def test_cli_benchmark_json_cria_a_pasta_de_destino(tmp_path):
     assert saida.is_file()
 
 
+def test_cli_benchmark_sem_conjuntos_avisa_e_falha(tmp_path, capsys):
+    ausente = str(tmp_path / "nao-existe.jsonl")
+    assert main(["benchmark", "--sem-presidio", "--dev", ausente, "--desafio", ausente]) == 2
+    assert "nenhum conjunto rotulado" in capsys.readouterr().err
+
+
 # ---------------------------------------------------------------- avaliação (placar)
 
 def test_placar_sem_nada_nao_divide_por_zero():

@@ -57,6 +57,9 @@ def _benchmark(args: argparse.Namespace) -> int:
             print(f"{rotulo:<28} {nome:<28} F1 {a['geral']['f1']:.3f}  P {a['geral']['precisao']:.3f}  "
                   f"R {a['geral']['cobertura']:.3f}  protegidos {a['protecao']['cobertura']:.1%}")
 
+    if not resultados:
+        print("Erro: nenhum conjunto rotulado encontrado (veja --dev e --desafio).", file=sys.stderr)
+        return 2
     if args.json:
         Path(args.json).parent.mkdir(parents=True, exist_ok=True)
         Path(args.json).write_text(json.dumps(resultados, ensure_ascii=False, indent=1), encoding="utf-8")
