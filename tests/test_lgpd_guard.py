@@ -187,6 +187,12 @@ def test_cli_benchmark_gera_relatorio(tmp_path):
     assert "Conjunto de desafio" in saida.read_text(encoding="utf-8")
 
 
+def test_cli_benchmark_json_cria_a_pasta_de_destino(tmp_path):
+    saida = tmp_path / "novo" / "sub" / "r.json"
+    assert main(["benchmark", "--sem-presidio", "--json", str(saida)]) == 0
+    assert saida.is_file()
+
+
 # ---------------------------------------------------------------- avaliação (placar)
 
 def test_placar_sem_nada_nao_divide_por_zero():

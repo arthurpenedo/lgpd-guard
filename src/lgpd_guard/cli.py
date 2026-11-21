@@ -58,6 +58,7 @@ def _benchmark(args: argparse.Namespace) -> int:
                   f"R {a['geral']['cobertura']:.3f}  protegidos {a['protecao']['cobertura']:.1%}")
 
     if args.json:
+        Path(args.json).parent.mkdir(parents=True, exist_ok=True)
         Path(args.json).write_text(json.dumps(resultados, ensure_ascii=False, indent=1), encoding="utf-8")
     if args.html:
         r = Pseudonimizador().anonimizar(EXEMPLO)
