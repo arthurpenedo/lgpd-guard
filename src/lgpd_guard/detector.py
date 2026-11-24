@@ -16,6 +16,8 @@ _PRIORIDADE = {t: i for i, t in enumerate([
 
 class Detector:
     def __init__(self, tipos: list[str] | None = None, usar_ner: bool = True) -> None:
+        if tipos is not None and not tipos:
+            raise ValueError("tipos vazio: passe None para detectar todos os tipos")
         desconhecidos = set(tipos or []) - set(TIPOS)
         if desconhecidos:
             raise ValueError(f"tipos desconhecidos: {', '.join(sorted(desconhecidos))}")

@@ -270,3 +270,9 @@ def test_carregar_aceita_bom_e_linhas_em_branco(tmp_path):
     arq = tmp_path / "d.jsonl"
     arq.write_text('{"texto": "a"}\n\n{"texto": "b"}\n', encoding="utf-8-sig")
     assert [d["texto"] for d in carregar(arq)] == ["a", "b"]
+
+
+def test_detector_com_lista_de_tipos_vazia_e_erro():
+    with pytest.raises(ValueError, match="tipos vazio"):
+        Detector(tipos=[], usar_ner=False)
+    assert Detector(tipos=None, usar_ner=False).tipos  # None continua sendo "todos"
