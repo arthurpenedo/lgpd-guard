@@ -282,3 +282,10 @@ def test_cli_proxy_porta_invalida_devolve_2(capsys):
     for porta in ("0", "70000", "-5"):
         assert main(["proxy", "--sem-ner", "--porta", porta]) == 2
         assert "--porta" in capsys.readouterr().err
+
+
+def test_cli_benchmark_com_json_ou_html_em_pasta_devolve_2(tmp_path, capsys):
+    assert main(["benchmark", "--sem-presidio", "--json", str(tmp_path)]) == 2
+    assert "é uma pasta" in capsys.readouterr().err
+    assert main(["benchmark", "--sem-presidio", "--html", str(tmp_path)]) == 2
+    assert "é uma pasta" in capsys.readouterr().err

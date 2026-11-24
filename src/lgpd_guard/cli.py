@@ -34,6 +34,11 @@ def _benchmark(args: argparse.Namespace) -> int:
     from . import relatorio
     from .avaliacao import avaliar, carregar, sistema_lgpd_guard, sistema_presidio
 
+    for opcao in (args.json, args.html):
+        if opcao and Path(opcao).is_dir():  # só descobrir depois do benchmark inteiro desperdiça minutos
+            print(f"Erro: {opcao} é uma pasta, passe um arquivo.", file=sys.stderr)
+            return 2
+
     sistemas = {"lgpd-guard (regras)": sistema_lgpd_guard(usar_ner=False)}
     if Detector().ner_ativo:
         sistemas["lgpd-guard (regras + NER)"] = sistema_lgpd_guard(usar_ner=True)
