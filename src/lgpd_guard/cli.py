@@ -72,6 +72,9 @@ def _benchmark(args: argparse.Namespace) -> int:
 
 
 def _proxy(args: argparse.Namespace) -> int:
+    if not 1 <= args.porta <= 65535:  # 0 sorteia uma porta que ninguém sabe qual é; acima de 65535 não existe
+        print("Erro: --porta precisa estar entre 1 e 65535.", file=sys.stderr)
+        return 2
     import uvicorn
 
     from .proxy import criar_app

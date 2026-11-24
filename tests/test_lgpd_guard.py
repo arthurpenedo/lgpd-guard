@@ -276,3 +276,9 @@ def test_detector_com_lista_de_tipos_vazia_e_erro():
     with pytest.raises(ValueError, match="tipos vazio"):
         Detector(tipos=[], usar_ner=False)
     assert Detector(tipos=None, usar_ner=False).tipos  # None continua sendo "todos"
+
+
+def test_cli_proxy_porta_invalida_devolve_2(capsys):
+    for porta in ("0", "70000", "-5"):
+        assert main(["proxy", "--sem-ner", "--porta", porta]) == 2
+        assert "--porta" in capsys.readouterr().err
