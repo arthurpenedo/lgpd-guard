@@ -52,9 +52,12 @@ def _benchmark(args: argparse.Namespace) -> int:
 
     resultados: dict[str, dict[str, dict]] = {}
     for rotulo, caminho in (("Conjunto de desenvolvimento", args.dev), ("Conjunto de desafio", args.desafio)):
-        if not caminho or not Path(caminho).exists():
+        if not caminho or not Path(caminho).is_file():  # pasta também não é conjunto rotulado
             continue
         exemplos = carregar(caminho)
+        if not exemplos:
+            print(f"Aviso: {caminho} não tem textos; pulando o {rotulo.lower()}.", file=sys.stderr)
+            continue
         resultados[f"{rotulo} ({len(exemplos)} textos)"] = {}
         for nome, sistema in sistemas.items():
             a = avaliar(nome, sistema, exemplos).to_dict()

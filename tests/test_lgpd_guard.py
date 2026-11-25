@@ -289,3 +289,11 @@ def test_cli_benchmark_com_json_ou_html_em_pasta_devolve_2(tmp_path, capsys):
     assert "é uma pasta" in capsys.readouterr().err
     assert main(["benchmark", "--sem-presidio", "--html", str(tmp_path)]) == 2
     assert "é uma pasta" in capsys.readouterr().err
+
+
+def test_cli_benchmark_com_pasta_ou_arquivo_vazio_como_conjunto_devolve_2(tmp_path, capsys):
+    vazio = tmp_path / "vazio.jsonl"
+    vazio.write_text("")
+    for conjunto in (tmp_path, vazio):
+        assert main(["benchmark", "--sem-presidio", "--dev", str(conjunto), "--desafio", str(conjunto)]) == 2
+    assert "nenhum conjunto rotulado" in capsys.readouterr().err
