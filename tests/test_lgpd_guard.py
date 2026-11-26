@@ -171,6 +171,16 @@ def test_cli_anonimizar_mascarar_mostrar_e_stdin(capsys, monkeypatch):
     assert "CPF" in saida.err and "529.982.247-25" in saida.err  # --mostrar lista as entidades em stderr
 
 
+@pytest.mark.parametrize("entrada", ["", "\n", "   "])
+def test_cli_anonimizar_stdin_vazio_ou_so_espaco_nao_quebra(capsys, monkeypatch, entrada):
+    import io
+
+    monkeypatch.setattr("sys.stdin", io.StringIO(entrada))
+    assert main(["anonimizar", "--sem-ner", "--mostrar", "-"]) == 0
+    saida = capsys.readouterr()
+    assert saida.out.strip() == "" and saida.err == ""  # nada a anonimizar, nada listado
+
+
 def test_cli_proxy_sobe_uvicorn_com_os_argumentos(monkeypatch, capsys):
     import uvicorn
 
