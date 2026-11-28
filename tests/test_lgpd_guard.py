@@ -209,6 +209,14 @@ def test_cli_benchmark_sem_conjuntos_avisa_e_falha(tmp_path, capsys):
     assert "nenhum conjunto rotulado" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("conteudo", ["{nao e json\n", "[1, 2]\n", '{"id": 1}\n', "[" * 5000 + "\n"])
+def test_cli_benchmark_com_jsonl_ruim_sai_com_2_e_cita_a_linha(tmp_path, capsys, conteudo):
+    ruim = tmp_path / "ruim.jsonl"
+    ruim.write_text(conteudo, encoding="utf-8")
+    assert main(["benchmark", "--sem-presidio", "--dev", str(ruim)]) == 2
+    assert "linha 1" in capsys.readouterr().err
+
+
 # ---------------------------------------------------------------- avaliação (placar)
 
 def test_placar_sem_nada_nao_divide_por_zero():
@@ -278,7 +286,8 @@ def test_cli_benchmark_segue_sem_ner_e_sem_presidio(monkeypatch, capsys, tmp_pat
 
 def test_carregar_aceita_bom_e_linhas_em_branco(tmp_path):
     arq = tmp_path / "d.jsonl"
-    arq.write_text('{"texto": "a"}\n\n{"texto": "b"}\n', encoding="utf-8-sig")
+    arq.write_text('{"id": 1, "texto": "a", "entidades": []}\n\n{"id": 2, "texto": "b", "entidades": []}\n',
+                   encoding="utf-8-sig")
     assert [d["texto"] for d in carregar(arq)] == ["a", "b"]
 
 

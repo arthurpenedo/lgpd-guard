@@ -20,8 +20,20 @@ Sistema = Callable[[str], list[Span]]
 
 
 def carregar(caminho: str | Path) -> list[dict]:
+    """Lê o JSONL rotulado; linha quebrada ou sem `id`/`texto`/`entidades` vira ValueError com o número da linha."""
+    exemplos = []
     with open(caminho, encoding="utf-8-sig") as f:  # tolera BOM de arquivo salvo no Windows
-        return [json.loads(linha) for linha in f if linha.strip()]
+        for n, linha in enumerate(f, 1):
+            if not linha.strip():
+                continue
+            try:
+                ex = json.loads(linha)
+            except (json.JSONDecodeError, RecursionError) as e:
+                raise ValueError(f"{caminho}, linha {n}: JSON inválido ({e.__class__.__name__})") from e
+            if not isinstance(ex, dict) or not {"id", "texto", "entidades"} <= ex.keys():
+                raise ValueError(f"{caminho}, linha {n}: esperava um objeto com id, texto e entidades")
+            exemplos.append(ex)
+    return exemplos
 
 
 def _sobrepoe(a: Span, b: Span) -> bool:

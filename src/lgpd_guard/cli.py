@@ -54,7 +54,11 @@ def _benchmark(args: argparse.Namespace) -> int:
     for rotulo, caminho in (("Conjunto de desenvolvimento", args.dev), ("Conjunto de desafio", args.desafio)):
         if not caminho or not Path(caminho).is_file():  # pasta também não é conjunto rotulado
             continue
-        exemplos = carregar(caminho)
+        try:
+            exemplos = carregar(caminho)
+        except (OSError, UnicodeDecodeError, ValueError) as e:
+            print(f"Erro: {e}", file=sys.stderr)
+            return 2
         if not exemplos:
             print(f"Aviso: {caminho} não tem textos; pulando o {rotulo.lower()}.", file=sys.stderr)
             continue
