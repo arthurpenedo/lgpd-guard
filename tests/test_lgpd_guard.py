@@ -171,6 +171,16 @@ def test_cli_anonimizar_mascarar_mostrar_e_stdin(capsys, monkeypatch):
     assert "CPF" in saida.err and "529.982.247-25" in saida.err  # --mostrar lista as entidades em stderr
 
 
+def test_anonimizar_stdin_fora_de_utf8_da_erro_claro(monkeypatch, capsys):
+    import io
+
+    latin1 = "Meu CPF é 529.982.247-25".encode("latin-1")
+    monkeypatch.setattr("sys.stdin", io.TextIOWrapper(io.BytesIO(latin1), encoding="utf-8"))
+    assert main(["anonimizar", "--sem-ner", "-"]) == 2
+    saida = capsys.readouterr()
+    assert "não está em UTF-8" in saida.err and saida.out == ""
+
+
 @pytest.mark.parametrize("entrada", ["", "\n", "   "])
 def test_cli_anonimizar_stdin_vazio_ou_so_espaco_nao_quebra(capsys, monkeypatch, entrada):
     import io

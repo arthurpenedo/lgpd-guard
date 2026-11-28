@@ -17,7 +17,11 @@ EXEMPLO = ("Olá, meu nome é Maria Helena Duarte, CPF 529.982.247-25. Meu cart�
 
 
 def _anonimizar(args: argparse.Namespace) -> int:
-    texto = args.texto if args.texto != "-" else sys.stdin.read()
+    try:
+        texto = args.texto if args.texto != "-" else sys.stdin.read()
+    except UnicodeDecodeError as e:  # trocar bytes por "�" em silêncio estragaria o texto a proteger
+        print(f"Erro: a entrada não está em UTF-8 ({e.reason}); salve o texto como UTF-8.", file=sys.stderr)
+        return 2
     p = Pseudonimizador(Detector(usar_ner=not args.sem_ner))
     if args.mascarar:
         print(p.mascarar(texto))
