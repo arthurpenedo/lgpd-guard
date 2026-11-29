@@ -22,7 +22,7 @@ Sistema = Callable[[str], list[Span]]
 def carregar(caminho: str | Path) -> list[dict]:
     """Lê o JSONL rotulado; linha quebrada ou sem `id`/`texto`/`entidades` vira ValueError com o número da linha."""
     exemplos = []
-    with open(caminho, encoding="utf-8-sig") as f:  # tolera BOM de arquivo salvo no Windows
+    with Path(caminho).open(encoding="utf-8-sig") as f:  # tolera BOM de arquivo salvo no Windows
         for n, linha in enumerate(f, 1):
             if not linha.strip():
                 continue
