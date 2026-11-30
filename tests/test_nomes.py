@@ -66,7 +66,9 @@ def test_ner_aparar_pontuacao_nas_bordas(monkeypatch):
     ini = texto.index(": Maria") + 1
     fim = texto.index(" Obrigado")
     ent = SimpleNamespace(label_="PER", text=texto[ini:fim], start_char=ini, end_char=fim)
-    nlp = lambda _t: SimpleNamespace(ents=[ent])
+    def nlp(_t):
+        return SimpleNamespace(ents=[ent])
+
     monkeypatch.setattr(nomes, "_carregar_spacy", lambda: nlp)
     monkeypatch.setattr(nomes, "_passa_filtro_gramatical", lambda _e: True)
 
