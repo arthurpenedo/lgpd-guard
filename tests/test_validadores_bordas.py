@@ -12,3 +12,11 @@ def test_data_valida_rejeita_formato_fora_de_dd_mm_aaaa(texto):
 
 def test_data_valida_nao_quebra_com_digito_nao_ascii():
     assert v.data_valida("1²/03/1988") is False
+
+
+def test_digitos_nao_ascii_e_none_nao_validam_documento():
+    ar = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+    assert v.cpf_valido("52998224725") is True
+    assert v.cpf_valido("52998224725".translate(ar)) is False
+    assert v.cnpj_valido("11222333000181".translate(ar)) is False
+    assert v.cpf_valido(None) is False and v.cnpj_valido(None) is False and v.luhn_valido(None) is False

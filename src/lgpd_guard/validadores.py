@@ -6,8 +6,10 @@ import re
 from datetime import date
 
 
-def digitos(texto: str) -> str:
-    return re.sub(r"\D", "", texto)
+def digitos(texto: str | None) -> str:
+    if not isinstance(texto, str):  # None vira "" e os validadores devolvem False
+        return ""
+    return re.sub(r"\D", "", texto, flags=re.ASCII)  # só 0-9: dígitos árabes/devanágari não são CPF
 
 
 def cpf_valido(texto: str) -> bool:
