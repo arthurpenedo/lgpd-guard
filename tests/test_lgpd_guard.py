@@ -301,6 +301,20 @@ def test_carregar_aceita_bom_e_linhas_em_branco(tmp_path):
     assert [d["texto"] for d in carregar(arq)] == ["a", "b"]
 
 
+@pytest.mark.parametrize("linha", [
+    '{"id": 1, "texto": 5, "entidades": []}',
+    '{"id": 1, "texto": "a", "entidades": "CPF"}',
+    '{"id": 1, "texto": "a", "entidades": [5]}',
+    '{"id": 1, "texto": "a", "entidades": [[0, 1]]}',
+    '{"id": 1, "texto": "a", "entidades": [["0", 1, "CPF"]]}',
+])
+def test_carregar_com_tipo_errado_da_erro_com_a_linha(tmp_path, linha):
+    arq = tmp_path / "d.jsonl"
+    arq.write_text(linha + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="linha 1"):
+        carregar(arq)
+
+
 def test_detector_com_lista_de_tipos_vazia_e_erro():
     with pytest.raises(ValueError, match="tipos vazio"):
         Detector(tipos=[], usar_ner=False)

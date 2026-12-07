@@ -32,6 +32,10 @@ def carregar(caminho: str | Path) -> list[dict]:
                 raise ValueError(f"{caminho}, linha {n}: JSON inválido ({e.__class__.__name__})") from e
             if not isinstance(ex, dict) or not {"id", "texto", "entidades"} <= ex.keys():
                 raise ValueError(f"{caminho}, linha {n}: esperava um objeto com id, texto e entidades")
+            if not isinstance(ex["texto"], str) or not isinstance(ex["entidades"], list) or not all(
+                    isinstance(e, (list, tuple)) and len(e) == 3 and isinstance(e[0], int) and isinstance(e[1], int)
+                    and isinstance(e[2], str) for e in ex["entidades"]):
+                raise ValueError(f"{caminho}, linha {n}: `texto` deve ser texto e `entidades` uma lista de [início, fim, tipo]")
             exemplos.append(ex)
     return exemplos
 
