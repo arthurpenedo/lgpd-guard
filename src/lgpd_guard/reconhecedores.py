@@ -116,5 +116,7 @@ RECONHECEDORES: list[Reconhecedor] = [
 
 def reconhecer(texto: str) -> list[Entidade]:
     """Aplica todos os reconhecedores por regra (sem resolver sobreposições)."""
+    if not isinstance(texto, str):  # None (campo vazio de CSV/JSON) não tem dado pessoal para achar
+        return []
     norm = _sem_acento(texto)
     return [e for r in RECONHECEDORES for e in r.encontrar(texto, norm)]
