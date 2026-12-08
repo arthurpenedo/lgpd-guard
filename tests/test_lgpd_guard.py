@@ -171,6 +171,14 @@ def test_cli_anonimizar_mascarar_mostrar_e_stdin(capsys, monkeypatch):
     assert "CPF" in saida.err and "529.982.247-25" in saida.err  # --mostrar lista as entidades em stderr
 
 
+def test_anonimizar_stdin_com_bom_nao_leva_o_bom_para_a_saida(monkeypatch, capsys):
+    import io
+
+    monkeypatch.setattr("sys.stdin", io.StringIO("﻿Meu CPF é 529.982.247-25"))
+    assert main(["anonimizar", "--sem-ner", "-"]) == 0
+    assert capsys.readouterr().out.strip() == "Meu CPF é <CPF_1>"
+
+
 def test_anonimizar_stdin_fora_de_utf8_da_erro_claro(monkeypatch, capsys):
     import io
 
