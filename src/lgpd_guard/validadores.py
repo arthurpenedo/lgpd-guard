@@ -59,11 +59,15 @@ def ddd_valido(ddd: str) -> bool:
         41, 42, 43, 44, 45, 46, 47, 48, 49, 51, 53, 54, 55, 61, 62, 63, 64, 65, 66, 67, 68, 69,
         71, 73, 74, 75, 77, 79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99,
     }
+    if not isinstance(ddd, str):
+        return False
     return ddd.isascii() and ddd.isdigit() and int(ddd) in validos  # "²".isdigit() é True e int() quebraria
 
 
 def data_valida(texto: str) -> bool:
     """DD/MM/AAAA que existe no calendário (rejeita 31/02 e 29/02 de ano comum)."""
+    if not isinstance(texto, str):
+        return False
     partes = texto.split("/")
     if len(partes) != 3 or not all(p.isascii() and p.isdigit() for p in partes):
         return False

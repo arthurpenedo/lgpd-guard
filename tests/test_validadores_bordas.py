@@ -10,6 +10,12 @@ def test_data_valida_rejeita_formato_fora_de_dd_mm_aaaa(texto):
     assert v.data_valida(texto) is False
 
 
+@pytest.mark.parametrize("valor", [None, 11, 1.5, b"11"])
+def test_ddd_e_data_com_tipo_errado_devolvem_false(valor):
+    assert v.ddd_valido(valor) is False
+    assert v.data_valida(valor) is False
+
+
 def test_data_valida_nao_quebra_com_digito_nao_ascii():
     assert v.data_valida("1²/03/1988") is False
 
