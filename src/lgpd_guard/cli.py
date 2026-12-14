@@ -42,6 +42,9 @@ def _benchmark(args: argparse.Namespace) -> int:
         if opcao and Path(opcao).is_dir():  # só descobrir depois do benchmark inteiro desperdiça minutos
             print(f"Erro: {opcao} é uma pasta, passe um arquivo.", file=sys.stderr)
             return 2
+        if opcao and any(p.is_file() for p in Path(opcao).parents):  # o mkdir estouraria só no fim
+            print(f"Erro: {opcao} passa por um arquivo, passe um caminho dentro de uma pasta.", file=sys.stderr)
+            return 2
 
     sistemas = {"lgpd-guard (regras)": sistema_lgpd_guard(usar_ner=False)}
     if Detector().ner_ativo:
