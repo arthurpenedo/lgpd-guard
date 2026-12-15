@@ -154,7 +154,7 @@ dado pessoal chegar lá**. No segundo turno, o modelo lembra do `<NOME_1>` do pr
 ```bash
 git clone https://github.com/arthurpenedo/lgpd-guard && cd lgpd-guard
 pip install -e ".[dev]"
-pytest -q                                                    # 30 testes, sem precisar do spaCy
+pytest -q                                                    # 125 testes, sem precisar do spaCy
 
 lgpd-guard anonimizar "Meu CPF é 529.982.247-25" --sem-ner   # -> Meu CPF é <CPF_1>
 lgpd-guard anonimizar "Meu CPF é 529.982.247-25" --mascarar  # -> Meu CPF é [CPF ***25]
