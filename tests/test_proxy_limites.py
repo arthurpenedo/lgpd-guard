@@ -39,3 +39,20 @@ def test_provedor_fora_do_ar_devolve_502():
     r = TestClient(app).post("/v1/chat/completions", json={"messages": [{"role": "user", "content": "oi"}]})
     assert r.status_code == 502
     assert "ConnectError" in r.json()["detail"]
+
+
+def test_variavel_de_ambiente_desliga_o_ner(monkeypatch):
+    usados = []
+
+    class DetectorFalso(proxy.Detector):
+        def __init__(self, usar_ner=True):
+            usados.append(usar_ner)
+            super().__init__(usar_ner=False)
+
+    monkeypatch.setattr(proxy, "Detector", DetectorFalso)
+    monkeypatch.setenv("LGPD_GUARD_SEM_NER", "1")
+    criar_app(upstream="http://x/v1")
+    monkeypatch.delenv("LGPD_GUARD_SEM_NER")
+    criar_app(upstream="http://x/v1")
+    criar_app(upstream="http://x/v1", usar_ner=False)  # o argumento explícito vale mais que o ambiente
+    assert usados == [False, True, False]
