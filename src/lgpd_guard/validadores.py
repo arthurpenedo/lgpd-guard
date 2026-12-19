@@ -65,14 +65,18 @@ def ddd_valido(ddd: str) -> bool:
 
 
 def data_valida(texto: str) -> bool:
-    """DD/MM/AAAA que existe no calendário (rejeita 31/02 e 29/02 de ano comum)."""
+    """DD/MM/AAAA, DD-MM-AAAA, DD.MM.AAAA ou AAAA-MM-DD que existe no calendário (rejeita 31/02 e 29/02 de ano comum)."""
     if not isinstance(texto, str):
         return False
-    partes = texto.split("/")
+    sep = next((c for c in "/-." if c in texto), "/")
+    partes = texto.split(sep)
     if len(partes) != 3 or not all(p.isascii() and p.isdigit() for p in partes):
         return False
+    d, m, a = (partes[2], partes[1], partes[0]) if len(partes[0]) == 4 else (partes[0], partes[1], partes[2])
+    if sep != "/" and len(partes[0]) == 4 and sep != "-":
+        return False  # AAAA.MM.DD não é usado; ISO é só com hífen
     try:
-        date(int(partes[2]), int(partes[1]), int(partes[0]))
+        date(int(a), int(m), int(d))
     except ValueError:
         return False
     return True

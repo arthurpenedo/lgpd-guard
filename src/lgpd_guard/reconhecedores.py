@@ -102,7 +102,7 @@ RECONHECEDORES: list[Reconhecedor] = [
         r"(?:ag(?:encia|\.)?\s*:?\s*)?(\d{4}(?:-\d)?\s*(?:/|,|e)?\s*(?:c/?c|conta(?: corrente)?)?\s*:?\s*\d{4,12}-[\dxX])",
         re.IGNORECASE), contexto=re.compile(r"agencia|\bag\b|conta|\bc/?c\b|deposit|transfer"),
         contexto_obrigatorio=True, janela=50, confianca=0.85, grupo=1),
-    Reconhecedor("DATA_NASCIMENTO", re.compile(r"\b\d{2}/\d{2}/(?:19|20)\d{2}\b"),
+    Reconhecedor("DATA_NASCIMENTO", re.compile(r"\b(?:\d{2}([/.-])\d{2}\1(?:19|20)\d{2}|(?:19|20)\d{2}-\d{2}-\d{2})\b"),
                  validador=v.data_valida,
                  contexto=re.compile(r"nasc|nasceu|aniversario|idade"), contexto_obrigatorio=True,
                  janela=45, confianca=0.85),
