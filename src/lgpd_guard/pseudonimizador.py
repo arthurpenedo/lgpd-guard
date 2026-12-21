@@ -22,7 +22,7 @@ _MARCADOR = re.compile(r"<([A-Z_]+)_(\d+)>")
 
 def _chave(entidade: Entidade) -> str:
     """Forma canônica do valor, para '529.982.247-25' e '52998224725' virarem o mesmo marcador."""
-    if entidade.tipo in {"CPF", "CNPJ", "CARTAO", "TELEFONE", "CEP", "RG", "PIS", "CNH", "CONTA_BANCARIA"}:
+    if entidade.tipo in {"CPF", "CNPJ", "CARTAO", "TELEFONE", "CEP", "RG", "PIS", "CNH", "TITULO_ELEITOR", "CONTA_BANCARIA"}:
         return f"{entidade.tipo}:{digitos(entidade.texto)}"
     return f"{entidade.tipo}:{' '.join(entidade.texto.lower().split())}"
 

@@ -103,6 +103,9 @@ RECONHECEDORES: list[Reconhecedor] = [
     Reconhecedor("CNH", re.compile(r"(?<![\d.])\d{11}(?![\d])"), validador=v.cnh_valida,
                  contexto=re.compile(r"\bcnh\b|habilitacao|carteira de motorista"), contexto_obrigatorio=True,
                  confianca=0.9),
+    Reconhecedor("TITULO_ELEITOR", re.compile(r"(?<![\d.])\d{4}\s?\d{4}\s?\d{4}(?![\d])"), validador=v.titulo_valido,
+                 contexto=re.compile(r"titulo (?:de )?eleitor|titulo eleitoral|\beleitor\b|zona eleitoral"),
+                 contexto_obrigatorio=True, janela=40, confianca=0.9),
     Reconhecedor("CONTA_BANCARIA", re.compile(
         r"(?:ag(?:encia|\.)?\s*:?\s*)?(\d{4}(?:-\d)?\s*(?:/|,|e)?\s*(?:c/?c|conta(?: corrente)?)?\s*:?\s*\d{4,12}-[\dxX])",
         re.IGNORECASE), contexto=re.compile(r"agencia|\bag\b|conta|\bc/?c\b|deposit|transfer"),

@@ -50,6 +50,22 @@ def cnh_valida(texto: str) -> bool:
     return (dv1, dv2) == (n[9], n[10])
 
 
+def titulo_valido(texto: str) -> bool:
+    """Título de eleitor: 12 dígitos (8 de série, 2 da UF de 01 a 28 e 2 verificadores)."""
+    d = digitos(texto)
+    if len(d) != 12 or d == d[0] * 12:
+        return False
+    n = [int(x) for x in d]
+    if not 1 <= n[8] * 10 + n[9] <= 28:
+        return False
+    uf = n[8] * 10 + n[9]
+    resto1 = sum(n[i] * (i + 2) for i in range(8)) % 11
+    dv1 = 1 if resto1 == 0 and uf in (1, 2) else (0 if resto1 == 10 else resto1)
+    resto2 = (n[8] * 7 + n[9] * 8 + dv1 * 9) % 11
+    dv2 = 1 if resto2 == 0 and uf in (1, 2) else (0 if resto2 == 10 else resto2)
+    return (dv1, dv2) == (n[10], n[11])
+
+
 def cnpj_valido(texto: str) -> bool:
     d = digitos(texto)
     if len(d) != 14 or d == d[0] * 14:

@@ -87,6 +87,14 @@ def test_cnh_exige_contexto_e_digitos_verificadores():
     assert tipos("Minha CNH é 12345678901") == []  # dígitos verificadores errados
 
 
+def test_titulo_de_eleitor_exige_contexto_uf_e_digitos_verificadores():
+    assert ("TITULO_ELEITOR", "123456780191") in tipos("Título de eleitor: 123456780191")
+    assert ("TITULO_ELEITOR", "1234 5678 0191") in tipos("Meu título de eleitor é 1234 5678 0191")
+    assert tipos("Protocolo 123456780191 aberto") == []  # sem contexto
+    assert tipos("Título de eleitor: 123456780192") == []  # dígito verificador errado
+    assert tipos("Título de eleitor: 123456782991") == []  # UF 29 não existe
+
+
 @pytest.mark.parametrize("data,esperado", [
     ("12/03/1988", True), ("29/02/2000", True), ("29/02/1900", False),
     ("31/02/1990", False), ("00/05/1990", False), ("15/13/1990", False), ("1/2/1990", True),

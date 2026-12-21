@@ -9,7 +9,7 @@ from .reconhecedores import reconhecer
 # Quando dois achados se sobrepõem, vence o de maior prioridade; empate, o mais longo.
 # Identificadores validados matematicamente vêm primeiro: um CPF válido não é telefone.
 _PRIORIDADE = {t: i for i, t in enumerate([
-    "EMAIL", "PIX_ALEATORIA", "CNPJ", "CPF", "CARTAO", "CONTA_BANCARIA", "RG", "PIS", "CNH", "DATA_NASCIMENTO",
+    "EMAIL", "PIX_ALEATORIA", "CNPJ", "CPF", "CARTAO", "CONTA_BANCARIA", "RG", "PIS", "CNH", "TITULO_ELEITOR", "DATA_NASCIMENTO",
     "TELEFONE", "CEP", "PLACA", "ENDERECO", "NOME",
 ])}
 
