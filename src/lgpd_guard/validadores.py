@@ -34,6 +34,22 @@ def pis_valido(texto: str) -> bool:
     return int(d[10]) == (0 if resto >= 10 else resto)
 
 
+def cnh_valida(texto: str) -> bool:
+    """CNH: 11 dígitos; os dois últimos saem de somas ponderadas (9..1 e 1..9) dos nove primeiros."""
+    d = digitos(texto)
+    if len(d) != 11 or d == d[0] * 11:
+        return False
+    n = [int(x) for x in d]
+    desconto = 0
+    dv1 = sum(n[i] * (9 - i) for i in range(9)) % 11
+    if dv1 >= 10:
+        dv1, desconto = 0, 2
+    dv2 = (sum(n[i] * (1 + i) for i in range(9)) % 11 - desconto) % 11
+    if dv2 >= 10:
+        dv2 = 0
+    return (dv1, dv2) == (n[9], n[10])
+
+
 def cnpj_valido(texto: str) -> bool:
     d = digitos(texto)
     if len(d) != 14 or d == d[0] * 14:

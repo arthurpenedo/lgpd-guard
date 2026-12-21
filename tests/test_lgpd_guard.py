@@ -80,6 +80,13 @@ def test_pis_exige_contexto_e_digito_verificador():
     assert tipos("Meu PIS é 123.45678.90-1") == []  # dígito verificador errado
 
 
+def test_cnh_exige_contexto_e_digitos_verificadores():
+    assert ("CNH", "12345678900") in tipos("Minha CNH é 12345678900")
+    assert ("CNH", "12345678900") in tipos("Habilitação: 12345678900")
+    assert tipos("Protocolo 12345678900 aberto") == []  # sem contexto
+    assert tipos("Minha CNH é 12345678901") == []  # dígitos verificadores errados
+
+
 @pytest.mark.parametrize("data,esperado", [
     ("12/03/1988", True), ("29/02/2000", True), ("29/02/1900", False),
     ("31/02/1990", False), ("00/05/1990", False), ("15/13/1990", False), ("1/2/1990", True),

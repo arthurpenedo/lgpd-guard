@@ -100,6 +100,9 @@ RECONHECEDORES: list[Reconhecedor] = [
                  contexto=re.compile(r"\brg\b|identidade|registro geral"), contexto_obrigatorio=True, confianca=0.85),
     Reconhecedor("PIS", re.compile(r"(?<![\d.])\d{3}\.?\d{5}\.?\d{2}-?\d(?![\d])"), validador=v.pis_valido,
                  contexto=re.compile(r"\bpis\b|\bnis\b|\bnit\b|pasep"), contexto_obrigatorio=True, confianca=0.9),
+    Reconhecedor("CNH", re.compile(r"(?<![\d.])\d{11}(?![\d])"), validador=v.cnh_valida,
+                 contexto=re.compile(r"\bcnh\b|habilitacao|carteira de motorista"), contexto_obrigatorio=True,
+                 confianca=0.9),
     Reconhecedor("CONTA_BANCARIA", re.compile(
         r"(?:ag(?:encia|\.)?\s*:?\s*)?(\d{4}(?:-\d)?\s*(?:/|,|e)?\s*(?:c/?c|conta(?: corrente)?)?\s*:?\s*\d{4,12}-[\dxX])",
         re.IGNORECASE), contexto=re.compile(r"agencia|\bag\b|conta|\bc/?c\b|deposit|transfer"),
