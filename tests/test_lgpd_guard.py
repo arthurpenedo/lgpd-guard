@@ -73,6 +73,13 @@ def test_rg_e_nascimento_exigem_contexto():
     assert ("DATA_NASCIMENTO", "12/03/1988") in tipos("Nasci em 12/03/1988")
 
 
+def test_pis_exige_contexto_e_digito_verificador():
+    assert ("PIS", "123.45678.90-0") in tipos("Meu PIS é 123.45678.90-0")
+    assert ("PIS", "12345678900") in tipos("NIS 12345678900")
+    assert tipos("Pedido 123.45678.90-0 enviado") == []  # sem contexto
+    assert tipos("Meu PIS é 123.45678.90-1") == []  # dígito verificador errado
+
+
 @pytest.mark.parametrize("data,esperado", [
     ("12/03/1988", True), ("29/02/2000", True), ("29/02/1900", False),
     ("31/02/1990", False), ("00/05/1990", False), ("15/13/1990", False), ("1/2/1990", True),

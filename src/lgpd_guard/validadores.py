@@ -24,6 +24,16 @@ def cpf_valido(texto: str) -> bool:
     return True
 
 
+def pis_valido(texto: str) -> bool:
+    """PIS/PASEP/NIS/NIT: 11 dígitos, o último confere com os pesos 3,2,9,8,7,6,5,4,3,2."""
+    d = digitos(texto)
+    if len(d) != 11 or d == d[0] * 11:
+        return False
+    soma = sum(int(x) * p for x, p in zip(d[:10], (3, 2, 9, 8, 7, 6, 5, 4, 3, 2), strict=True))
+    resto = 11 - soma % 11
+    return int(d[10]) == (0 if resto >= 10 else resto)
+
+
 def cnpj_valido(texto: str) -> bool:
     d = digitos(texto)
     if len(d) != 14 or d == d[0] * 14:

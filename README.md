@@ -89,7 +89,7 @@ Cada tipo tem o nível de evidência que o formato permite:
 |---|---|---|
 | Padrão **e** validador matemático | CPF, CNPJ, cartão | `529.982.247-25` passa no dígito verificador; `529.982.247-26` não |
 | Formato inequívoco | e-mail, chave Pix (UUID), placa, CEP com hífen | |
-| Formato ambíguo, **exige contexto** | RG, conta bancária, data de nascimento, telefone só com dígitos, CEP sem hífen | `12/03/1988` (também `12-03-1988`, `12.03.1988` e `1988-03-12`) só é data de nascimento perto de "nasci"; `22948662836` só é telefone perto de "me liga" |
+| Formato ambíguo, **exige contexto** | RG, PIS/NIS (com dígito verificador), conta bancária, data de nascimento, telefone só com dígitos, CEP sem hífen | `12/03/1988` (também `12-03-1988`, `12.03.1988` e `1988-03-12`) só é data de nascimento perto de "nasci"; `22948662836` só é telefone perto de "me liga" |
 | NER + regras de gatilho | nome | "meu nome é…", "Atenciosamente,", "o titular é…", ou o NER do spaCy |
 
 ### Pseudonimização reversível
@@ -154,7 +154,7 @@ dado pessoal chegar lá**. No segundo turno, o modelo lembra do `<NOME_1>` do pr
 ```bash
 git clone https://github.com/arthurpenedo/lgpd-guard && cd lgpd-guard
 pip install -e ".[dev]"
-pytest -q                                                    # 137 testes, sem precisar do spaCy
+pytest -q                                                    # 138 testes, sem precisar do spaCy
 
 lgpd-guard anonimizar "Meu CPF é 529.982.247-25" --sem-ner   # -> Meu CPF é <CPF_1>
 lgpd-guard anonimizar "Meu CPF é 529.982.247-25" --mascarar  # -> Meu CPF é [CPF ***25]
@@ -177,7 +177,7 @@ print(p.restaurar(resposta_do_llm, cofre))
 
 ## Roteiro
 
-- [x] 13 tipos de dado, validadores, contexto, NER com filtro gramatical
+- [x] 14 tipos de dado, validadores, contexto, NER com filtro gramatical
 - [x] Pseudonimização reversível com cofre por sessão e máscara para logs
 - [x] Benchmark contra o Presidio em dois conjuntos (desenvolvimento e desafio), publicado no Pages
 - [x] **Proxy compatível com a API da OpenAI**, com demonstração ponta a ponta contra um modelo aberto no CI
