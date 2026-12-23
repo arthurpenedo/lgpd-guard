@@ -17,6 +17,7 @@ TIPOS = {
     "EMAIL": "Endereço de e-mail",
     "CEP": "CEP",
     "PIX_ALEATORIA": "Chave Pix aleatória (UUID)",
+    "IP": "Endereço IP v4 (octetos válidos e contexto, como 'IP' ou 'acessou')",
     "PLACA": "Placa de veículo (padrão antigo e Mercosul)",
     "CONTA_BANCARIA": "Agência e conta bancária (exige contexto)",
     "DATA_NASCIMENTO": "Data de nascimento (exige contexto)",

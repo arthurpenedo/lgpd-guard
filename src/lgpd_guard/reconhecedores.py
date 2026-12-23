@@ -95,6 +95,10 @@ RECONHECEDORES: list[Reconhecedor] = [
                  contexto=re.compile(r"\bcep\b|endereco|rua|av\b|avenida"), confianca=0.85),
     Reconhecedor("CEP", re.compile(r"(?<![\d.])\d{8}(?!\d)"), contexto=re.compile(r"\bcep\b"),
                  contexto_obrigatorio=True, janela=15, confianca=0.85),
+    # IP identifica o titular pelo Marco Civil/LGPD; versões ("1.2.3.4") confundem, então só com contexto
+    Reconhecedor("IP", re.compile(r"(?<![\d.])\d{1,3}(?:\.\d{1,3}){3}(?![\d]|\.\d)"), validador=v.ip_valido,
+                 contexto=re.compile(r"\bip\b|endereco ip|acessou|conectou|conexao|host|origem|login"),
+                 contexto_obrigatorio=True, janela=30, confianca=0.85),
     Reconhecedor("PLACA", re.compile(r"\b[A-Z]{3}-?\d[A-Z0-9]\d{2}\b"), confianca=0.85),
     Reconhecedor("RG", re.compile(r"(?<![\d.])\d{1,2}\.?\d{3}\.?\d{3}-?[\dxX](?![\d])"),
                  contexto=re.compile(r"\brg\b|identidade|registro geral"), contexto_obrigatorio=True, confianca=0.85),

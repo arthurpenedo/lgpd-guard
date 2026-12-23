@@ -10,7 +10,7 @@ from .reconhecedores import reconhecer
 # Identificadores validados matematicamente vêm primeiro: um CPF válido não é telefone.
 _PRIORIDADE = {t: i for i, t in enumerate([
     "EMAIL", "PIX_ALEATORIA", "CNPJ", "CPF", "CARTAO", "CONTA_BANCARIA", "RG", "PIS", "CNH", "TITULO_ELEITOR", "DATA_NASCIMENTO",
-    "TELEFONE", "CEP", "PLACA", "ENDERECO", "NOME",
+    "TELEFONE", "IP", "CEP", "PLACA", "ENDERECO", "NOME",
 ])}
 
 

@@ -94,6 +94,19 @@ def luhn_valido(texto: str) -> bool:
     return total % 10 == 0
 
 
+def ip_valido(texto: str) -> bool:
+    """IPv4 com quatro partes de 0 a 255, sem zero à esquerda; rejeita 0.0.0.0 e 255.255.255.255."""
+    if not isinstance(texto, str):
+        return False
+    partes = texto.split(".")
+    if len(partes) != 4 or not all(p.isascii() and p.isdigit() and len(p) <= 3 for p in partes):
+        return False
+    if any(len(p) > 1 and p.startswith("0") for p in partes):
+        return False  # 01.02.03.04 parece mais código ou data do que IP
+    nums = [int(p) for p in partes]
+    return all(n <= 255 for n in nums) and nums not in ([0, 0, 0, 0], [255, 255, 255, 255])
+
+
 def ddd_valido(ddd: str) -> bool:
     """DDDs brasileiros existentes (11 a 99, sem os não atribuídos)."""
     validos = {
