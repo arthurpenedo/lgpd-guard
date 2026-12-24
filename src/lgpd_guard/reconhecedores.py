@@ -79,6 +79,10 @@ RECONHECEDORES: list[Reconhecedor] = [
         r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b"), confianca=0.95),
     Reconhecedor("CNPJ", re.compile(rf"(?<![\d.])\d{{2}}{_S}\d{{3}}{_S}\d{{3}}{_S}\d{{4}}{_S}\d{{2}}(?![\d])"),
                  validador=v.cnpj_valido, confianca=0.97),
+    # CNPJ alfanumérico (a partir de jul/2026): letras maiúsculas nos 12 primeiros caracteres, só com validador
+    Reconhecedor("CNPJ", re.compile(
+        rf"(?<![0-9A-Za-z.])(?=[0-9.\-/]*[A-Z])[0-9A-Z]{{2}}{_S}[0-9A-Z]{{3}}{_S}[0-9A-Z]{{3}}{_S}[0-9A-Z]{{4}}{_S}\d{{2}}(?![0-9A-Za-z])"),
+                 validador=v.cnpj_valido, confianca=0.97),
     Reconhecedor("CPF", re.compile(rf"(?<![\d.])\d{{3}}{_S}\d{{3}}{_S}\d{{3}}{_S}\d{{2}}(?![\d])"),
                  validador=v.cpf_valido, contexto=re.compile(r"\bcpf\b"), confianca=0.95),
     Reconhecedor("CARTAO", re.compile(r"(?<![\d+])(?:\d[ \-.]?){12,18}\d(?!\d)"),

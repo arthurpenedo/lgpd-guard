@@ -87,7 +87,7 @@ Cada tipo tem o nível de evidência que o formato permite:
 
 | Nível | Tipos | Exemplo de decisão |
 |---|---|---|
-| Padrão **e** validador matemático | CPF, CNPJ, cartão | `529.982.247-25` passa no dígito verificador; `529.982.247-26` não |
+| Padrão **e** validador matemático | CPF, CNPJ (inclusive o alfanumérico de jul/2026), cartão | `529.982.247-25` passa no dígito verificador; `529.982.247-26` não; `12.ABC.345/01DE-35` passa como CNPJ alfanumérico |
 | Formato inequívoco | e-mail, chave Pix (UUID), placa, CEP com hífen | |
 | Formato ambíguo, **exige contexto** | RG, PIS/NIS, CNH e título de eleitor (com dígito verificador), conta bancária, data de nascimento, telefone só com dígitos, CEP sem hífen, IP v4 (perto de "IP" ou "acessou") | `12/03/1988` (também `12-03-1988`, `12.03.1988` e `1988-03-12`) só é data de nascimento perto de "nasci"; `22948662836` só é telefone perto de "me liga" |
 | NER + regras de gatilho | nome | "meu nome é…", "Atenciosamente,", "o titular é…", ou o NER do spaCy |

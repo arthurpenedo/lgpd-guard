@@ -68,11 +68,18 @@ def titulo_valido(texto: str) -> bool:
 
 
 def cnpj_valido(texto: str) -> bool:
-    d = digitos(texto)
-    if len(d) != 14 or d == d[0] * 14:
+    """CNPJ numérico ou alfanumérico (a partir de jul/2026): os 12 primeiros caracteres podem ser letras.
+
+    Cada caractere vale `ord(c) - 48` (0 a 9 para os números, 17 a 42 para A a Z); os pesos e os
+    dois dígitos verificadores continuam os mesmos do CNPJ antigo.
+    """
+    if not isinstance(texto, str):
+        return False
+    d = re.sub(r"[\s.\-/]", "", texto, flags=re.ASCII).upper()
+    if not re.fullmatch(r"[0-9A-Z]{12}[0-9]{2}", d) or d == d[0] * 14:
         return False
     for tamanho, pesos in ((12, [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]), (13, [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2])):
-        resto = sum(int(d[i]) * pesos[i] for i in range(tamanho)) % 11
+        resto = sum((ord(d[i]) - 48) * pesos[i] for i in range(tamanho)) % 11
         verificador = 0 if resto < 2 else 11 - resto
         if verificador != int(d[tamanho]):
             return False
