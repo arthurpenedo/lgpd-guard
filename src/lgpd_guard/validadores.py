@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ipaddress
 import re
 from datetime import date
 
@@ -105,6 +106,17 @@ def ip_valido(texto: str) -> bool:
         return False  # 01.02.03.04 parece mais código ou data do que IP
     nums = [int(p) for p in partes]
     return all(n <= 255 for n in nums) and nums not in ([0, 0, 0, 0], [255, 255, 255, 255])
+
+
+def ip6_valido(texto: str) -> bool:
+    """IPv6 válido (completo ou com `::`), fora o `::` vazio e o loopback `::1`."""
+    if not isinstance(texto, str) or texto.count(":") < 2:
+        return False
+    try:
+        ip = ipaddress.IPv6Address(texto)
+    except ValueError:
+        return False
+    return not ip.is_unspecified and not ip.is_loopback
 
 
 def ddd_valido(ddd: str) -> bool:
