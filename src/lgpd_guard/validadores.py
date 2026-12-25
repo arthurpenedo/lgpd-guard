@@ -75,7 +75,10 @@ def cnpj_valido(texto: str) -> bool:
     """
     if not isinstance(texto, str):
         return False
-    d = re.sub(r"[\s.\-/]", "", texto, flags=re.ASCII).upper()
+    d = re.sub(r"[\s.\-/]", "", texto, flags=re.ASCII)
+    if not d.isascii():
+        return False  # `.upper()` de 'ß' vira 'SS' e mudaria o tamanho do documento
+    d = d.upper()
     if not re.fullmatch(r"[0-9A-Z]{12}[0-9]{2}", d) or d == d[0] * 14:
         return False
     for tamanho, pesos in ((12, [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]), (13, [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2])):

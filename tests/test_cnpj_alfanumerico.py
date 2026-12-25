@@ -29,3 +29,9 @@ def test_reconhecedor_acha_cnpj_alfanumerico_no_texto():
                 if r.validador(m.group(0)):
                     achados.append(m.group(0))
     assert achados == ["12.ABC.345/01DE-35"]
+
+
+def test_eszett_nao_vira_ss_no_cnpj():
+    # "SS000000000043" e valido; "ß" em maiusculas vira "SS", entao "ß000000000043" nao pode passar
+    assert cnpj_valido("SS000000000043")
+    assert not cnpj_valido("ß000000000043")
