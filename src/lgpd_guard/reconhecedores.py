@@ -71,7 +71,7 @@ def _cartao_valido(trecho: str) -> bool:
     return len(v.digitos(trecho)) in (15, 16, 19) and v.luhn_valido(trecho)
 
 
-_CONTEXTO_TELEFONE = re.compile(r"tel|fone|celular|whats|zap|contato|ligar|ligue|\bliga\b|numero")
+_CONTEXTO_TELEFONE = re.compile(r"tel|fone|celular|whats|zap|contato|ligar|ligue|\bliga\b|numero|\bpix\b")
 
 RECONHECEDORES: list[Reconhecedor] = [
     Reconhecedor("EMAIL", re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b"), confianca=0.99),
