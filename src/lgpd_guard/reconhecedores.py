@@ -117,6 +117,8 @@ RECONHECEDORES: list[Reconhecedor] = [
     Reconhecedor("TITULO_ELEITOR", re.compile(r"(?<![\d.])\d{4}\s?\d{4}\s?\d{4}(?![\d])"), validador=v.titulo_valido,
                  contexto=re.compile(r"titulo (?:de )?eleitor|titulo eleitoral|\beleitor\b|zona eleitoral"),
                  contexto_obrigatorio=True, janela=40, confianca=0.9),
+    Reconhecedor("PASSAPORTE", re.compile(r"(?<![A-Za-z0-9])[A-Z]{2}\d{6}(?![A-Za-z0-9])"),
+                 contexto=re.compile(r"passaporte|passport"), contexto_obrigatorio=True, janela=30, confianca=0.85),
     Reconhecedor("CONTA_BANCARIA", re.compile(
         r"(?:ag(?:encia|\.)?\s*:?\s*)?(\d{4}(?:-\d)?\s*(?:/|,|e)?\s*(?:c/?c|conta(?: corrente)?)?\s*:?\s*\d{4,12}-[\dxX])",
         re.IGNORECASE), contexto=re.compile(r"agencia|\bag\b|conta|\bc/?c\b|deposit|transfer"),

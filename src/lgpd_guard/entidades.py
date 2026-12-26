@@ -12,6 +12,7 @@ TIPOS = {
     "PIS": "PIS/PASEP/NIS/NIT (dígito verificador válido e contexto, como 'PIS' ou 'NIS')",
     "CNH": "CNH (dígitos verificadores válidos e contexto, como 'CNH' ou 'habilitação')",
     "TITULO_ELEITOR": "Título de eleitor (dígitos verificadores válidos e contexto, como 'título de eleitor')",
+    "PASSAPORTE": "Passaporte brasileiro (2 letras e 6 dígitos, com contexto como 'passaporte')",
     "CARTAO": "Número de cartão (algoritmo de Luhn)",
     "TELEFONE": "Telefone fixo ou celular, com ou sem DDD/+55",
     "EMAIL": "Endereço de e-mail",
