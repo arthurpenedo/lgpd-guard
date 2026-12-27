@@ -23,3 +23,13 @@ def test_numero_sem_contexto_nao_e_renavam():
 
 def test_renavam_com_digito_errado_nao_e_detectado():
     assert not [t for t in _tipos("renavam 12345678901") if t[0] == "RENAVAM"]
+
+
+def test_renavam_antigo_de_9_digitos():
+    assert renavam_valido("100000002")
+    assert not renavam_valido("100000003")
+
+
+def test_renavam_antigo_com_contexto_e_detectado_e_sem_contexto_nao():
+    assert ("RENAVAM", "100000002") in _tipos("RENAVAM antigo: 100000002")
+    assert not [t for t in _tipos("Pedido 100000002 enviado") if t[0] == "RENAVAM"]

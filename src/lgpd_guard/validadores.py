@@ -52,8 +52,11 @@ def cnh_valida(texto: str) -> bool:
 
 
 def renavam_valido(texto: str) -> bool:
-    """RENAVAM: 11 dígitos; o último sai da soma dos dez primeiros com pesos 3,2,9,8,7,6,5,4,3,2 (x10 mod 11)."""
+    """RENAVAM: 11 dígitos (o antigo de 9 ganha dois zeros à esquerda); o último sai da soma dos dez primeiros
+    com pesos 3,2,9,8,7,6,5,4,3,2 (x10 mod 11)."""
     d = digitos(texto)
+    if len(d) == 9:
+        d = "00" + d
     if len(d) != 11 or d == d[0] * 11:
         return False
     soma = sum(int(x) * p for x, p in zip(d[:10], (3, 2, 9, 8, 7, 6, 5, 4, 3, 2), strict=True))
