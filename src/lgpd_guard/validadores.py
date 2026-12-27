@@ -51,6 +51,16 @@ def cnh_valida(texto: str) -> bool:
     return (dv1, dv2) == (n[9], n[10])
 
 
+def renavam_valido(texto: str) -> bool:
+    """RENAVAM: 11 dígitos; o último sai da soma dos dez primeiros com pesos 3,2,9,8,7,6,5,4,3,2 (x10 mod 11)."""
+    d = digitos(texto)
+    if len(d) != 11 or d == d[0] * 11:
+        return False
+    soma = sum(int(x) * p for x, p in zip(d[:10], (3, 2, 9, 8, 7, 6, 5, 4, 3, 2), strict=True))
+    dv = soma * 10 % 11
+    return int(d[10]) == (0 if dv == 10 else dv)
+
+
 def titulo_valido(texto: str) -> bool:
     """Título de eleitor: 12 dígitos (8 de série, 2 da UF de 01 a 28 e 2 verificadores)."""
     d = digitos(texto)

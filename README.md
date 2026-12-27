@@ -89,7 +89,7 @@ Cada tipo tem o nível de evidência que o formato permite:
 |---|---|---|
 | Padrão **e** validador matemático | CPF, CNPJ (inclusive o alfanumérico de jul/2026), cartão | `529.982.247-25` passa no dígito verificador; `529.982.247-26` não; `12.ABC.345/01DE-35` passa como CNPJ alfanumérico |
 | Formato inequívoco | e-mail, chave Pix (UUID), placa, CEP com hífen | |
-| Formato ambíguo, **exige contexto** | RG, PIS/NIS, CNH e título de eleitor (com dígito verificador), conta bancária, data de nascimento, telefone só com dígitos, CEP sem hífen, IP v4 (perto de "IP" ou "acessou") | `12/03/1988` (também `12-03-1988`, `12.03.1988` e `1988-03-12`) só é data de nascimento perto de "nasci"; `22948662836` só é telefone perto de "me liga" |
+| Formato ambíguo, **exige contexto** | RG, PIS/NIS, CNH, RENAVAM e título de eleitor (com dígito verificador), conta bancária, data de nascimento, telefone só com dígitos, CEP sem hífen, IP v4 (perto de "IP" ou "acessou") | `12/03/1988` (também `12-03-1988`, `12.03.1988` e `1988-03-12`) só é data de nascimento perto de "nasci"; `22948662836` só é telefone perto de "me liga" |
 | NER + regras de gatilho | nome | "meu nome é…", "Atenciosamente,", "o titular é…", ou o NER do spaCy |
 
 ### Pseudonimização reversível
@@ -177,7 +177,7 @@ print(p.restaurar(resposta_do_llm, cofre))
 
 ## Roteiro
 
-- [x] 17 tipos de dado, validadores, contexto, NER com filtro gramatical
+- [x] 18 tipos de dado, validadores, contexto, NER com filtro gramatical
 - [x] Pseudonimização reversível com cofre por sessão e máscara para logs
 - [x] Benchmark contra o Presidio em dois conjuntos (desenvolvimento e desafio), publicado no Pages
 - [x] **Proxy compatível com a API da OpenAI**, com demonstração ponta a ponta contra um modelo aberto no CI
