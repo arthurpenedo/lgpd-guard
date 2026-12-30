@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Callable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from . import validadores as v
 from .entidades import Entidade
@@ -142,5 +142,23 @@ def reconhecer(texto: str) -> list[Entidade]:
     """Aplica todos os reconhecedores por regra (sem resolver sobreposições)."""
     if not isinstance(texto, str):  # None (campo vazio de CSV/JSON) não tem dado pessoal para achar
         return []
+    if _INVISIVEIS.search(texto):  # caractere invisível no meio do número não pode esconder o dado
+        return _reconhecer_sem_invisiveis(texto)
     norm = _sem_acento(texto)
     return [e for r in RECONHECEDORES for e in r.encontrar(texto, norm)]
+
+
+_INVISIVEIS = re.compile("[\u200b\u200c\u200d\u2060\ufeff\u00ad]")
+
+
+def _reconhecer_sem_invisiveis(texto: str) -> list[Entidade]:
+    """Acha as entidades no texto sem os invisíveis e devolve as posições do texto original."""
+    posicoes = [i for i, c in enumerate(texto) if not _INVISIVEIS.match(c)]
+    limpo = "".join(texto[i] for i in posicoes)
+    norm = _sem_acento(limpo)
+    achadas = [e for r in RECONHECEDORES for e in r.encontrar(limpo, norm)]
+    saida = []
+    for e in achadas:
+        ini, fim = posicoes[e.inicio], posicoes[e.fim - 1] + 1
+        saida.append(replace(e, inicio=ini, fim=fim, texto=texto[ini:fim]))
+    return saida
