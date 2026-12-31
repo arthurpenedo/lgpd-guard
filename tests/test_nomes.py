@@ -89,3 +89,11 @@ def test_sem_spacy_instalado_segue_so_com_regras(monkeypatch):
         assert nomes.spacy_disponivel() is False
     finally:
         nomes._carregar_spacy.cache_clear()
+
+
+def test_invisivel_no_meio_do_nome_nao_esconde_o_dado():
+    texto = "Meu nome é Ma\u200bria Souza e moro em Osasco."
+    achados = reconhecer_nomes(texto, usar_ner=False)
+    assert len(achados) == 1
+    assert texto[achados[0].inicio:achados[0].fim] == "Ma\u200bria Souza"
+    assert achados[0].texto == "Ma\u200bria Souza"

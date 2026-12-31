@@ -9,9 +9,11 @@ positivos mais comuns em atendimento bancário.
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from functools import lru_cache
 
 from .entidades import Entidade
+from .reconhecedores import _INVISIVEIS
 
 _PALAVRA_NOME = r"[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõçü]+"
 _CONECTOR = r"(?:\s+(?:d[aeo]s?|e)\s+|\s+)"
@@ -73,6 +75,18 @@ def spacy_disponivel() -> bool:
 
 
 def reconhecer_nomes(texto: str, usar_ner: bool = True) -> list[Entidade]:
+    if _INVISIVEIS.search(texto):  # "Ma\u200bria" não pode escapar: acha no texto limpo e devolve as posições originais
+        posicoes = [i for i, c in enumerate(texto) if not _INVISIVEIS.match(c)]
+        limpo = "".join(texto[i] for i in posicoes)
+        saida = []
+        for e in _reconhecer_nomes(limpo, usar_ner):
+            ini, fim = posicoes[e.inicio], posicoes[e.fim - 1] + 1
+            saida.append(replace(e, inicio=ini, fim=fim, texto=texto[ini:fim]))
+        return saida
+    return _reconhecer_nomes(texto, usar_ner)
+
+
+def _reconhecer_nomes(texto: str, usar_ner: bool) -> list[Entidade]:
     entidades: list[Entidade] = []
     for achado in _GATILHOS.finditer(texto):
         inicio, fim = achado.span(1)
