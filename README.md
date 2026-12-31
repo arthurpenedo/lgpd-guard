@@ -149,14 +149,15 @@ dado pessoal chegar lá**. No segundo turno, o modelo lembra do `<NOME_1>` do pr
 - **Nomes continuam sendo o ponto fraco** (F1 0,83 com NER), principalmente em minúsculas.
 - **Endereço por regra** só reconhece logradouros com tipo (Rua, Av., Travessa…) e número.
 - **Caracteres invisíveis** (zero-width, BOM, hífen suave) no meio de um número não escondem o dado: os reconhecedores
-  por regra ignoram esses caracteres e devolvem as posições do texto original. A detecção de nomes (NER) não faz isso.
+  por regra e a detecção de nomes ignoram esses caracteres e devolvem as posições do texto original. Letras cirílicas
+  parecidas com as latinas (como o "а" de "Mаria") também são tratadas nos nomes; nos números, não.
 
 ## Como rodar
 
 ```bash
 git clone https://github.com/arthurpenedo/lgpd-guard && cd lgpd-guard
 pip install -e ".[dev]"
-pytest -q                                                    # 272 testes, sem precisar do spaCy
+pytest -q                                                    # 276 testes, sem precisar do spaCy
 
 lgpd-guard anonimizar "Meu CPF é 529.982.247-25" --sem-ner   # -> Meu CPF é <CPF_1>
 lgpd-guard anonimizar "Meu CPF é 529.982.247-25" --mascarar  # -> Meu CPF é [CPF ***25]
