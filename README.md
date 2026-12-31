@@ -150,7 +150,9 @@ dado pessoal chegar lá**. No segundo turno, o modelo lembra do `<NOME_1>` do pr
 - **Endereço por regra** só reconhece logradouros com tipo (Rua, Av., Travessa…) e número.
 - **Caracteres invisíveis** (zero-width, BOM, hífen suave) no meio de um número não escondem o dado: os reconhecedores
   por regra e a detecção de nomes ignoram esses caracteres e devolvem as posições do texto original. Letras cirílicas
-  parecidas com as latinas (como o "а" de "Mаria") também são tratadas nos nomes; nos números, não.
+  parecidas com as latinas (como o "а" de "Mаria") também são tratadas nos nomes.
+- **Largura total**: dígitos e sinais como `５２９.９８２.２４７-２５` ou `ａ＠ｂ.com` são reconhecidos (CPF, telefone,
+  e-mail) e o trecho original é devolvido. Dígitos de outros alfabetos (árabe-índico, etc.) ainda não.
 
 ## Como rodar
 
