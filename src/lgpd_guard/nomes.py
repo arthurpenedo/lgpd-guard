@@ -74,7 +74,14 @@ def spacy_disponivel() -> bool:
     return _carregar_spacy() is not None
 
 
+# Letras cirílicas que se parecem com as latinas; troca 1 por 1, então as posições não mudam.
+_HOMOGLIFOS = str.maketrans("аеорсухАВЕКМНОРСТХ", "aeorcuxABEKMHOPCTX")
+
+
 def reconhecer_nomes(texto: str, usar_ner: bool = True) -> list[Entidade]:
+    dobrado = texto.translate(_HOMOGLIFOS)  # "Mаria" com 'а' cirílico não pode escapar
+    if dobrado != texto:
+        return [replace(e, texto=texto[e.inicio:e.fim]) for e in reconhecer_nomes(dobrado, usar_ner)]
     if _INVISIVEIS.search(texto):  # "Ma\u200bria" não pode escapar: acha no texto limpo e devolve as posições originais
         posicoes = [i for i, c in enumerate(texto) if not _INVISIVEIS.match(c)]
         limpo = "".join(texto[i] for i in posicoes)
