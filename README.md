@@ -152,14 +152,15 @@ dado pessoal chegar lá**. No segundo turno, o modelo lembra do `<NOME_1>` do pr
   por regra e a detecção de nomes ignoram esses caracteres e devolvem as posições do texto original. Letras cirílicas
   parecidas com as latinas (como o "а" de "Mаria") também são tratadas nos nomes.
 - **Largura total**: dígitos e sinais como `５２９.９８２.２４７-２５` ou `ａ＠ｂ.com` são reconhecidos (CPF, telefone,
-  e-mail) e o trecho original é devolvido. Dígitos de outros alfabetos (árabe-índico, etc.) ainda não.
+  e-mail) e o trecho original é devolvido. O mesmo vale para dígitos de outros alfabetos (árabe-índico, persa,
+  devanágari, bengali): `unicodedata.decimal` converte para 0-9 no mesmo tamanho.
 
 ## Como rodar
 
 ```bash
 git clone https://github.com/arthurpenedo/lgpd-guard && cd lgpd-guard
 pip install -e ".[dev]"
-pytest -q                                                    # 276 testes, sem precisar do spaCy
+pytest -q                                                    # 288 testes, sem precisar do spaCy
 
 lgpd-guard anonimizar "Meu CPF é 529.982.247-25" --sem-ner   # -> Meu CPF é <CPF_1>
 lgpd-guard anonimizar "Meu CPF é 529.982.247-25" --mascarar  # -> Meu CPF é [CPF ***25]
