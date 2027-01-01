@@ -144,7 +144,7 @@ def reconhecer(texto: str) -> list[Entidade]:
         return []
     if _INVISIVEIS.search(texto):  # caractere invisível no meio do número não pode esconder o dado
         return _reconhecer_sem_invisiveis(texto)
-    if _LARGURA_TOTAL.search(texto):  # dígitos e sinais em largura total ("１２３") não podem esconder o dado
+    if _LARGURA_TOTAL.search(texto) or _tem_digito_de_outro_alfabeto(texto):  # "１２３" e "١٢٣" não podem esconder o dado
         return _reconhecer_largura_total(texto)
     norm = _sem_acento(texto)
     return [e for r in RECONHECEDORES for e in r.encontrar(texto, norm)]
@@ -154,9 +154,21 @@ _LARGURA_TOTAL = re.compile("[\uff01-\uff5e]")
 _PARA_ASCII = {c: c - 0xFEE0 for c in range(0xFF01, 0xFF5F)}  # mesma posição, só troca o caractere
 
 
+def _tem_digito_de_outro_alfabeto(texto: str) -> bool:
+    """Dígito árabe-índico, devanágari etc.: `\\d` do Python casa, mas os validadores esperam ASCII."""
+    return any(c.isdecimal() and not c.isascii() for c in texto)
+
+
+def _para_ascii(texto: str) -> str:
+    """Mesmo tamanho: largura total vira ASCII e todo dígito decimal vira 0-9."""
+    texto = texto.translate(_PARA_ASCII)
+    return "".join(str(unicodedata.decimal(c)) if c.isdecimal() and not c.isascii() else c for c in texto)
+
+
 def _reconhecer_largura_total(texto: str) -> list[Entidade]:
     """Acha as entidades no texto em ASCII (mesmo tamanho) e devolve o trecho original."""
-    achadas = [e for r in RECONHECEDORES for e in r.encontrar(texto.translate(_PARA_ASCII), _sem_acento(texto.translate(_PARA_ASCII)))]
+    ascii_ = _para_ascii(texto)
+    achadas = [e for r in RECONHECEDORES for e in r.encontrar(ascii_, _sem_acento(ascii_))]
     return [replace(e, texto=texto[e.inicio : e.fim]) for e in achadas]
 
 
